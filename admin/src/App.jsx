@@ -1,29 +1,35 @@
+import PageHeader from "./components/PageHeader.jsx";
+import ArticleList from "./components/ArticleList.jsx";
+import { articlesSample } from "./data/articlesSample.js";
+import "./App.css";
+
 /**
- * App — composant racine du back-office.
- * Pour l'instant : un titre seulement. Les listes et formulaires viendront aux étapes 03–05.
+ * App — racine du back-office.
+ * Rôle : posséder les données (ici en dur) et passer des props aux enfants.
  */
-import { useEffect, useState } from "react";
-
-const API_URL = "http://localhost:8080";
-
 function App() {
-  // useState = « mémoire » du composant : ici, la liste d'articles (vide au début)
-  const [articles, setArticles] = useState([]);
+  // Données en dur — étape 04 : viendront de l'API
+  const articles = articlesSample;
 
-  // useEffect = « fais ceci une fois au chargement de la page »
-  useEffect(() => {
-    fetch(`${API_URL}/articles`)
-      .then((response) => response.json())
-      .then((data) => setArticles(data))
-      .catch((error) => console.error("Erreur fetch :", error));
-  }, []);
+  // Callbacks — étape 05/06 : ouvrir formulaire ou appeler DELETE
+  function handleEdit(id) {
+    console.log("Modifier l'article id =", id);
+  }
+
+  function handleDelete(id) {
+    console.log("Supprimer l'article id =", id);
+  }
 
   return (
     <div className="app">
-      <h1>Back-office — Blog Java</h1>
-      <p>
-        Nombre d&apos;articles publiés reçus de l&apos;API : {articles.length}
-      </p>
+      <PageHeader title="Back-office — Blog Java" />
+      <main>
+        <ArticleList
+          articles={articles}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+        />
+      </main>
     </div>
   );
 }
