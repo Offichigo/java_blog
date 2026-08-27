@@ -2,7 +2,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/java_blog_test
     username: postgres
-    password: ${POSTGRES_PASSWORD:postgres}
+    password: postgres
   sql:
     init:
       mode: always
